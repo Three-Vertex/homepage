@@ -52,7 +52,7 @@ h1{font-size:34px;font-weight:500;letter-spacing:-.025em;line-height:1.05;margin
  </div>
 </main>
 <script>
-if(/Android/i.test(navigator.userAgent)){var s=document.getElementById("save");s.setAttribute("download","hasham-rizvi.vcf");s.removeAttribute("target");s.removeAttribute("rel")}
+if(/Android/i.test(navigator.userAgent)){var s=document.getElementById("save"),f=null;s.setAttribute("download","hasham-rizvi.vcf");s.removeAttribute("target");s.removeAttribute("rel");fetch("hasham-rizvi.vcf").then(function(r){return r.blob()}).then(function(b){f=new File([b],"hasham-rizvi.vcf",{type:"text/vcard"})}).catch(function(){});s.addEventListener("click",function(e){if(f&&navigator.canShare&&navigator.canShare({files:[f]})){e.preventDefault();navigator.share({files:[f],title:"Hasham Rizvi"}).catch(function(x){if(x&&x.name!=="AbortError"){var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()}})}})}
 </script>
 </body>
 </html>
