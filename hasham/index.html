@@ -52,7 +52,7 @@ h1{font-size:34px;font-weight:500;letter-spacing:-.025em;line-height:1.05;margin
  </div>
 </main>
 <script>
-if(/Android/i.test(navigator.userAgent)){document.getElementById("save").href="intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;S.name=Hasham%20Rizvi;S.phone=%2B917503009491;S.job_title=Spatial%20Computing%20%C2%B7%20Digital%20Twins;end";document.getElementById("save").removeAttribute("target")}
+if(/Android/i.test(navigator.userAgent)){var s=document.getElementById("save");s.setAttribute("download","hasham-rizvi.vcf");s.removeAttribute("target");s.removeAttribute("rel")}
 </script>
 </body>
 </html>
